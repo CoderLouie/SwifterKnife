@@ -27,6 +27,9 @@ Pod::Spec.new do |s|
   s.requires_arc = true
   s.source           = { :git => 'https://github.com/CoderLouie/SwifterKnife.git', :tag => s.version.to_s }
   
+  # 默认依赖只包含生产能力，内部工程单独引入 Diagnostics。
+  s.default_subspecs = 'Base', 'Tiger', 'ScreenUtils', 'Issued', 'Extension', 'Utility', 'Views'
+
   s.subspec 'Base' do |sp|
     sp.source_files = 'SwifterKnife/Classes/Base/*.swift'
   end
@@ -37,6 +40,11 @@ Pod::Spec.new do |s|
   s.subspec 'ScreenUtils' do |sp|
     sp.dependency 'SwifterKnife/Base'
     sp.source_files = 'SwifterKnife/Classes/ScreenUtils/**/*.swift'
+    sp.resources = 'SwifterKnife/Resource/PrivacyInfo.xcprivacy'
+  end
+  s.subspec 'Diagnostics' do |sp|
+    sp.dependency 'SwifterKnife/ScreenUtils'
+    sp.source_files = 'SwifterKnife/Classes/Diagnostics/**/*.swift'
   end
   s.subspec 'Issued' do |sp|
     sp.dependency 'SwifterKnife/Tiger'

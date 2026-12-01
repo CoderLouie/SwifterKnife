@@ -53,8 +53,8 @@ SPEC CHECKSUMS:
   Alamofire: 0123a34370cb170936ae79a8df46cc62b2edeb88
   lottie-ios: 809ecf2d460ed650a6aed7aa88b2ec45fab4779c
   SnapKit: 9eedce9d0d01ad07c7c75194ee7d39b42c04bb1f
-  SwifterKnife: ebab15d86fe684c3a3b0c18b3f3273be09defe8f
+  SwifterKnife: bcbe706b02c26ef46f925fa2e6514e18a9d7e18b
 
 PODFILE CHECKSUM: 5185c4058c8a292db591711f147d602f1bed3638
 
-COCOAPODS: 1.16.2
+COCOAPODS: 1.17.0

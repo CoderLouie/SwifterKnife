@@ -158,12 +158,6 @@ public enum SandBox {
         return nil
     }
     
-    public static func diskSpaceFree() -> Int? {
-        let manager = FileManager.default
-        guard let attrs = try? manager.attributesOfFileSystem(forPath: NSHomeDirectory()) else { return nil }
-        return attrs[.systemFreeSize] as? Int
-    }
-    
     public static func path(forResource filename: String, ofType ext: String? = nil, bundleClass: AnyClass? = nil) -> String? {
         let cmps = filename.components(separatedBy: ".")
         let name = cmps[0]
