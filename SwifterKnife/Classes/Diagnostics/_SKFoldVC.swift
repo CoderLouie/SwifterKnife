@@ -8,7 +8,9 @@
 import Foundation
 
 import UIKit
+#if SWIFTERKNIFE_STANDALONE_DIAGNOSTICS
 import SwifterKnife
+#endif
 
 class _SKFoldVC: _BaseViewController {
     override func viewDidLoad() {

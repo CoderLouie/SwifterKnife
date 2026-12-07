@@ -27,7 +27,7 @@ Pod::Spec.new do |s|
   s.requires_arc = true
   s.source           = { :git => 'https://github.com/CoderLouie/SwifterKnife.git', :tag => s.version.to_s }
   
-  # 默认依赖只包含生产能力，内部工程单独引入 Diagnostics。
+  # 默认依赖只包含生产能力。新项目的内部构建引入独立的 SwifterKnifeDiagnostics。
   s.default_subspecs = 'Base', 'Tiger', 'ScreenUtils', 'Issued', 'Extension', 'Utility', 'Views'
 
   s.subspec 'Base' do |sp|
@@ -42,6 +42,7 @@ Pod::Spec.new do |s|
     sp.source_files = 'SwifterKnife/Classes/ScreenUtils/**/*.swift'
     sp.resources = 'SwifterKnife/Resource/PrivacyInfo.xcprivacy'
   end
+  # 仅兼容旧项目，不要与独立的 SwifterKnifeDiagnostics 同时引入。
   s.subspec 'Diagnostics' do |sp|
     sp.dependency 'SwifterKnife/ScreenUtils'
     sp.source_files = 'SwifterKnife/Classes/Diagnostics/**/*.swift'

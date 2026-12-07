@@ -6,6 +6,9 @@
 //
 
 import UIKit
+#if SWIFTERKNIFE_STANDALONE_DIAGNOSTICS
+import SwifterKnife
+#endif
 
 class _BaseViewController: UIViewController {
     var isPush: Bool? {

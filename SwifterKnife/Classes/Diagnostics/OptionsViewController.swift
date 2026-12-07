@@ -6,6 +6,9 @@
 //
 
 import UIKit
+#if SWIFTERKNIFE_STANDALONE_DIAGNOSTICS
+import SwifterKnife
+#endif
 
 public protocol SKSOptionHandler {
     func addOption(_ title: String, action: @escaping (_ vc: UIViewController) -> Void)
