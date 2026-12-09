@@ -40,7 +40,7 @@ Pod::Spec.new do |s|
   s.subspec 'ScreenUtils' do |sp|
     sp.dependency 'SwifterKnife/Base'
     sp.source_files = 'SwifterKnife/Classes/ScreenUtils/**/*.swift'
-    sp.resources = 'SwifterKnife/Resource/PrivacyInfo.xcprivacy'
+    sp.resource_bundles = { 'SwifterKnifePrivacy' => 'SwifterKnife/Resource/PrivacyInfo.xcprivacy' }
   end
   # 仅兼容旧项目，不要与独立的 SwifterKnifeDiagnostics 同时引入。
   s.subspec 'Diagnostics' do |sp|
